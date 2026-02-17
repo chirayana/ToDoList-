@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fancy To-Do List</title>
+
+    <!-- Fancy Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to right, #f8e0f9, #f7e5ec);
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            width: 400px;
+            margin: 40px auto;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            color: #d1e2ff;
+            font-size: 32px;
+        }
+
+        img {
+            width: 100%;
+            border-radius: 15px;
+            margin-bottom: 15px;
+        }
+
+        input {
+            width: 65%;
+            padding: 10px;
+            border-radius: 10px;
+            border: 2px solid #ff4e50;
+            font-size: 14px;
+        }
+
+        button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(to right, #36d1dc, #5b86e5);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+
+        li {
+            background: #ffe6f0;
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+        }
+
+        .delete {
+            cursor: pointer;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>My To-Do List</h1>
+
+    <!-- Correct Image Path -->
+    <img src="images/productivity.jpeg" alt="Productivity Image">
+
+    <input type="text" id="taskInput" placeholder="Enter your task">
+    <button onclick="addTask()">Add</button>
+
+    <ul id="taskList"></ul>
+</div>
+
+<script>
+    function addTask() {
+
+        var input = document.getElementById("taskInput");
+        var task = input.value.trim();
+
+        if (task === "") {
+            alert("Please enter a task!");
+            return;
+        }
+
+        var li = document.createElement("li");
+        li.textContent = task;
+
+        var span = document.createElement("span");
+        span.textContent = "❌";
+        span.className = "delete";
+
+        span.onclick = function() {
+            li.remove();
+        };
+
+        li.appendChild(span);
+        document.getElementById("taskList").appendChild(li);
+
+        input.value = "";
+    }
+</script>
+
+</body>
+</html>
